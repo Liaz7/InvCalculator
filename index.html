@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propiedades MVD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#EDEBE5;
+  --surface:#FFFFFF;
+  --surface-2:#F5F3EE;
+  --border:#DDD9D0;
+  --border-strong:#C5C0B5;
+  --text:#1A1916;
+  --text-2:#6B6760;
+  --text-3:#A09C95;
+  --ink:#0F0E0C;
+  --green:#14692E;
+  --green-bg:#EDFAF2;
+  --green-border:#A7DFC0;
+  --amber:#8C5A00;
+  --amber-bg:#FFF8EC;
+  --amber-border:#F5D58A;
+  --red:#B91C1C;
+  --red-bg:#FEF2F2;
+  --red-border:#FCA5A5;
+  --blue:#1B4FD8;
+  --blue-bg:#EEF2FF;
+  --r:10px;
+  --r-sm:6px;
+  --shadow:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);
+  --shadow-md:0 4px 12px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.05);
+}
+
+body{
+  font-family:'DM Sans',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  font-size:14px;
+  line-height:1.55;
+}
+
+/* ── HEADER ── */
+header{
+  background:var(--ink);
+  padding:0 28px;
+  height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+}
+
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand-name{
+  font-family:'Syne',sans-serif;
+  font-size:18px;font-weight:700;
+  color:#fff;letter-spacing:-0.02em;
+}
+.brand-sub{font-size:12px;color:#5C6070}
+
+.tab-nav{display:flex;gap:3px;background:rgba(255,255,255,.07);padding:3px;border-radius:var(--r-sm)}
+.tab-btn{
+  padding:5px 18px;
+  border:none;border-radius:4px;
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:500;
+  cursor:pointer;
+  color:#9CA3AF;background:transparent;
+  transition:all .15s;
+  display:flex;align-items:center;gap:6px;
+}
+.tab-btn.active{background:#fff;color:var(--ink)}
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:18px;height:18px;padding:0 5px;
+  border-radius:99px;
+  background:var(--blue);color:#fff;
+  font-size:10px;font-weight:600;
+}
+
+/* ── LAYOUT ── */
+main{max-width:800px;margin:0 auto;padding:28px 20px 80px}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* ── MODE SELECTOR ── */
+.mode-selector{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.mode-btn{
+  padding:15px 18px;
+  border:1.5px solid var(--border);
+  border-radius:var(--r);
+  background:var(--surface);
+  cursor:pointer;text-align:left;
+  display:flex;align-items:center;gap:13px;
+  font-family:'DM Sans',sans-serif;
+  transition:all .15s;
+  box-shadow:var(--shadow);
+}
+.mode-btn:hover{border-color:var(--border-strong)}
+.mode-btn.active{border-color:var(--blue);background:var(--blue-bg)}
+.mode-icon{font-size:24px;flex-shrink:0}
+.mode-label{
+  font-family:'Syne',sans-serif;
+  font-size:14px;font-weight:600;
+  color:var(--text);
+}
+.mode-sub{font-size:12px;color:var(--text-2);margin-top:1px}
+.mode-btn.active .mode-label{color:var(--blue)}
+
+/* ── FORM CARDS ── */
+.form-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:18px 20px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+.sec-label{
+  font-family:'Syne',sans-serif;
+  font-size:11px;font-weight:600;
+  color:var(--text-3);
+  text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:14px;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group label{font-size:12px;font-weight:500;color:var(--text-2)}
+.input-row{display:flex;align-items:center;gap:6px}
+.pfx,.sfx{font-size:12px;color:var(--text-3);flex-shrink:0;white-space:nowrap}
+
+input[type="text"],input[type="number"],input[type="url"]{
+  width:100%;
+  padding:8px 11px;
+  border:1px solid var(--border);
+  border-radius:var(--r-sm);
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;color:var(--text);
+  background:var(--surface);
+  transition:border-color .15s,box-shadow .15s;
+  -moz-appearance:textfield;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none}
+input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(27,79,216,.1)}
+.input-row input{flex:1;min-width:0}
+
+/* ── TOGGLES ── */
+.toggle-group{display:flex;gap:4px}
+.tgl{
+  flex:1;padding:7px 10px;
+  border:1px solid var(--border);
+  border-radius:var(--r-sm);
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:500;
+  cursor:pointer;transition:all .15s;
+  color:var(--text-2);background:transparent;
+}
+.tgl.yes.on{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.tgl.no.on{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+
+/* ── RESULTS ── */
+.results-divider{
+  border-top:2px solid var(--border);
+  margin:24px 0;
+  padding-top:24px;
+}
+.verdict-banner{
+  border-radius:var(--r);
+  padding:16px 20px;
+  display:flex;gap:14px;align-items:flex-start;
+  margin-bottom:16px;border:1px solid;
+}
+.verdict-banner.comprar{background:var(--green-bg);border-color:var(--green-border)}
+.verdict-banner.negociar{background:var(--amber-bg);border-color:var(--amber-border)}
+.verdict-banner.descartar{background:var(--red-bg);border-color:var(--red-border)}
+.v-icon{font-size:22px;flex-shrink:0;margin-top:1px}
+.v-label{
+  font-family:'Syne',sans-serif;
+  font-size:11px;font-weight:700;
+  letter-spacing:.07em;margin-bottom:3px;
+}
+.v-text{font-size:14px;line-height:1.5}
+.verdict-banner.comprar .v-label,.verdict-banner.comprar .v-text{color:var(--green)}
+.verdict-banner.negociar .v-label,.verdict-banner.negociar .v-text{color:var(--amber)}
+.verdict-banner.descartar .v-label,.verdict-banner.descartar .v-text{color:var(--red)}
+
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.metric{background:var(--surface-2);border-radius:var(--r-sm);padding:12px 13px;border:1px solid var(--border)}
+.metric-lbl{font-size:10px;font-weight:500;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.metric-val{font-size:16px;font-weight:600;display:flex;align-items:center;gap:5px;font-family:'Syne',sans-serif}
+.pill{font-size:10px;padding:2px 6px;border-radius:99px;font-weight:500}
+.pill.ok{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.pill.bad{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+
+.nota{font-size:12px;color:var(--text-2);background:var(--surface-2);border-radius:var(--r-sm);padding:10px 14px;margin-bottom:14px;line-height:1.65;border:1px solid var(--border)}
+
+.tbl-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;margin-bottom:10px;
+  box-shadow:var(--shadow);
+}
+.tbl-head{
+  padding:10px 16px;
+  font-family:'Syne',sans-serif;
+  font-size:11px;font-weight:600;
+  color:var(--text-2);text-transform:uppercase;letter-spacing:.08em;
+  border-bottom:1px solid var(--border);background:var(--surface-2);
+}
+.tbl-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:8px 16px;border-bottom:1px solid var(--border);font-size:13px;
+}
+.tbl-row:last-child{border-bottom:none}
+.tbl-row.tot{font-weight:600;background:var(--surface-2)}
+.tbl-row .lbl{color:var(--text-2)}
+.tbl-row.tot .lbl{color:var(--text)}
+.tbl-row .val{font-weight:500}
+
+/* ── SAVE AREA ── */
+.save-area{margin-top:20px;display:flex;align-items:center;gap:14px}
+.btn-save{
+  padding:11px 24px;
+  background:var(--ink);color:#fff;
+  border:none;border-radius:var(--r-sm);
+  font-family:'Syne',sans-serif;
+  font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .15s;
+  letter-spacing:.01em;
+}
+.btn-save:hover{background:#2D2D2A}
+.saved-ok{font-size:13px;color:var(--green);font-weight:500;display:none}
+
+/* ── PORTFOLIO ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.stat{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:16px 18px;
+  box-shadow:var(--shadow);
+}
+.stat-lbl{font-size:11px;font-weight:500;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.stat-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;color:var(--text)}
+.stat-val.g{color:var(--green)}
+.stat-val.a{color:var(--amber)}
+.stat-val.r{color:var(--red)}
+
+/* ── ENTRY CARDS ── */
+.entry{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);margin-bottom:10px;
+  overflow:hidden;box-shadow:var(--shadow);
+  transition:box-shadow .15s;
+}
+.entry:hover{box-shadow:var(--shadow-md)}
+.entry-head{
+  padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;
+}
+.vbadge{
+  padding:4px 12px;border-radius:99px;
+  font-family:'Syne',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:.04em;
+  flex-shrink:0;border:1px solid;
+}
+.vbadge.comprar{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
+.vbadge.negociar{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border)}
+.vbadge.descartar{background:var(--red-bg);color:var(--red);border-color:var(--red-border)}
+.entry-info{flex:1;min-width:0}
+.entry-name{
+  font-family:'Syne',sans-serif;
+  font-size:15px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.entry-meta{font-size:12px;color:var(--text-3);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.entry-meta a{color:var(--blue);text-decoration:none;font-weight:500}
+.entry-meta a:hover{text-decoration:underline}
+.entry-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.btn-del{
+  width:30px;height:30px;border-radius:var(--r-sm);
+  border:1px solid var(--border);background:transparent;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:var(--text-2);transition:all .15s;
+}
+.btn-del:hover{background:var(--red-bg);border-color:var(--red-border);color:var(--red)}
+.chevron{font-size:11px;color:var(--text-3);transition:transform .2s;margin-left:2px}
+.chevron.open{transform:rotate(180deg)}
+
+.strip{display:flex;border-top:1px solid var(--border)}
+.strip-item{flex:1;padding:8px 12px;border-right:1px solid var(--border);background:var(--surface-2)}
+.strip-item:last-child{border-right:none}
+.strip-lbl{font-size:10px;font-weight:500;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip-val{font-size:13px;font-weight:600;font-family:'Syne',sans-serif}
+
+.entry-body{border-top:1px solid var(--border);padding:20px;background:var(--surface-2)}
+.body-link{margin-bottom:14px}
+.body-link a{font-size:13px;color:var(--blue);font-weight:500;text-decoration:none}
+.body-link a:hover{text-decoration:underline}
+
+.del-confirm{
+  padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--red-bg);border-top:1px solid var(--red-border);
+}
+.del-txt{font-size:13px;color:var(--red);font-weight:500}
+.del-btns{display:flex;gap:8px}
+.btn-danger{padding:6px 14px;background:var(--red);color:#fff;border:none;border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer}
+.btn-cancel{padding:6px 14px;background:transparent;color:var(--text-2);border:1px solid var(--border);border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:60px 20px;color:var(--text-2)}
+.empty-icon{font-size:48px;margin-bottom:14px}
+.empty h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:600;margin-bottom:6px;color:var(--text)}
+.empty p{font-size:14px}
+
+/* ── UTILS ── */
+.hidden{display:none!important}
+.mt{margin-top:14px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:580px){
+  header{padding:0 16px}
+  main{padding:20px 14px 60px}
+  .form-grid{grid-template-columns:1fr}
+  .metrics-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .mode-selector{grid-template-columns:1fr}
+  .brand-sub{display:none}
+  .tab-btn{padding:5px 12px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-name">Propiedades MVD</div>
+    <div class="brand-sub">Analizador de oportunidades · 2026</div>
+  </div>
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('nueva')" id="tn-nueva">+ Nueva</button>
+    <button class="tab-btn" onclick="showTab('portfolio')" id="tn-port">Portfolio <span class="badge" id="port-count">0</span></button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ═══ TAB NUEVA ═══ -->
+<div class="tab-content active" id="tc-nueva">
+
+  <div class="mode-selector">
+    <button class="mode-btn active" data-mode="alquiler" onclick="setMode('alquiler')" id="mode-alquiler">
+      <span class="mode-icon">🏠</span>
+      <div><div class="mode-label">Compra + Alquiler</div><div class="mode-sub">Con préstamo bancario</div></div>
+    </button>
+    <button class="mode-btn" data-mode="reciclaje" onclick="setMode('reciclaje')" id="mode-reciclaje">
+      <span class="mode-icon">🔨</span>
+      <div><div class="mode-label">Reciclaje</div><div class="mode-sub">Refacción para venta</div></div>
+    </button>
+  </div>
+
+  <!-- Identificación -->
+  <div class="form-card">
+    <div class="sec-label">Identificación</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Etiqueta</label>
+        <input type="text" id="f-nombre" placeholder="Ej: Casa Sayago 2 unidades">
+      </div>
+      <div class="form-group">
+        <label>Link de la publicación</label>
+        <input type="url" id="f-link" placeholder="https://infocasas.com.uy/...">
+      </div>
+    </div>
+  </div>
+
+  <!-- Compra -->
+  <div class="form-card">
+    <div class="sec-label">Compra</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Precio pedido</label>
+        <div class="input-row"><span class="pfx">USD</span><input type="number" id="f-precio" min="0" step="1000" oninput="update()"></div>
+      </div>
+      <div class="form-group">
+        <label>Tipo de cambio</label>
+        <div class="input-row"><input type="number" id="f-tc" value="40.5" min="30" step="0.5" oninput="update()"><span class="sfx">UYU/USD</span></div>
+      </div>
+      <div class="form-group">
+        <label>¿Comprás con inmobiliaria?</label>
+        <div class="toggle-group">
+          <button class="tgl yes on" data-key="inmo_c" data-val="1">Sí</button>
+          <button class="tgl no" data-key="inmo_c" data-val="0">No</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alquiler -->
+  <div class="form-card" id="s-alquiler">
+    <div class="sec-label">Alquiler</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Renta bruta mensual estimada</label>
+        <div class="input-row"><span class="pfx">$</span><input type="number" id="f-renta" min="0" step="500" oninput="update()"><span class="sfx">UYU/mes</span></div>
+      </div>
+      <div class="form-group">
+        <label>¿Gestionás con inmobiliaria?</label>
+        <div class="toggle-group">
+          <button class="tgl yes on" data-key="inmo_g" data-val="1">Sí</button>
+          <button class="tgl no" data-key="inmo_g" data-val="0">No</button>
+        </div>
+      </div>
+    </div>
+    <div class="mt">
+      <div class="sec-label" style="margin-top:10px">Crédito bancario</div>
+      <div class="form-group" style="margin-bottom:12px;max-width:280px">
+        <label>¿Financiás con crédito hipotecario?</label>
+        <div class="toggle-group">
+          <button class="tgl no on" data-key="con_cred" data-val="0">No</button>
+          <button class="tgl yes" data-key="con_cred" data-val="1">Sí</button>
+        </div>
+      </div>
+      <div id="s-credito" class="hidden">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Monto del crédito</label>
+            <div class="input-row"><span class="pfx">USD</span><input type="number" id="f-credito" min="0" step="1000" oninput="update()"></div>
+          </div>
+          <div class="form-group">
+            <label>Tasa UI anual</label>
+            <div class="input-row"><input type="number" id="f-tasa" value="4" min="1" max="15" step="0.5" oninput="update()"><span class="sfx">%</span></div>
+          </div>
+          <div class="form-group">
+            <label>Plazo</label>
+            <div class="input-row"><input type="number" id="f-plazo" value="25" min="5" max="30" step="5" oninput="update()"><span class="sfx">años</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reciclaje -->
+  <div class="form-card hidden" id="s-reciclaje">
+    <div class="sec-label">Reciclaje</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Costo estimado de reciclaje</label>
+        <div class="input-row"><span class="pfx">USD</span><input type="number" id="f-reciclaje" min="0" step="500" oninput="update()"></div>
+      </div>
+      <div class="form-group">
+        <label>Precio objetivo de venta</label>
+        <div class="input-row"><span class="pfx">USD</span><input type="number" id="f-pventa" min="0" step="1000" oninput="update()"></div>
+      </div>
+      <div class="form-group">
+        <label>Plazo de obra</label>
+        <div class="input-row"><input type="number" id="f-pmeses" value="6" min="1" max="36" oninput="update()"><span class="sfx">meses</span></div>
+      </div>
+      <div class="form-group">
+        <label>¿Vendés con inmobiliaria?</label>
+        <div class="toggle-group">
+          <button class="tgl yes on" data-key="inmo_v" data-val="1">Sí</button>
+          <button class="tgl no" data-key="inmo_v" data-val="0">No</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="results" class="hidden">
+    <div class="results-divider">
+      <div id="r-verdict" class="verdict-banner">
+        <div id="r-icon" class="v-icon"></div>
+        <div><div id="r-label" class="v-label"></div><div id="r-text" class="v-text"></div></div>
+      </div>
+      <div class="metrics-grid" id="r-metrics"></div>
+      <div id="r-nota" class="nota hidden"></div>
+      <div id="r-tables"></div>
+      <div class="save-area">
+        <button class="btn-save" onclick="guardar()">Guardar en portfolio →</button>
+        <span class="saved-ok" id="saved-ok">✓ Guardado</span>
+      </div>
+    </div>
+  </div>
+  <div id="r-hint" class="hidden" style="text-align:center;padding:20px;color:var(--text-3);font-size:13px">Completá los campos para ver el análisis</div>
+
+</div>
+
+<!-- ═══ TAB PORTFOLIO ═══ -->
+<div class="tab-content" id="tc-port">
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-lbl">Total</div><div class="stat-val" id="s-total">0</div></div>
+    <div class="stat"><div class="stat-lbl">Comprar</div><div class="stat-val g" id="s-c">0</div></div>
+    <div class="stat"><div class="stat-lbl">Negociar</div><div class="stat-val a" id="s-n">0</div></div>
+    <div class="stat"><div class="stat-lbl">Descartar</div><div class="stat-val r" id="s-d">0</div></div>
+  </div>
+  <div id="port-list"></div>
+  <div class="empty hidden" id="empty">
+    <div class="empty-icon">🏗️</div>
+    <h3>Sin propiedades guardadas</h3>
+    <p>Analizá una oportunidad en "Nueva" y guardala aquí</p>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ── STATE ──
+const S={
+  mode:'alquiler',
+  inmo_c:1,inmo_g:1,con_cred:0,inmo_v:1,
+  expanded:null,delConfirm:null
+};
+
+// ── HELPERS ──
+const $=id=>document.getElementById(id);
+const num=id=>parseFloat($(id)?.value)||0;
+const fusd=v=>'USD '+Math.round(v).toLocaleString('es-UY');
+const fuyu=v=>'$'+Math.round(v).toLocaleString('es-UY');
+const fpct=v=>v.toFixed(1)+'%';
+
+function mort(pUSD,rate,yrs,tc){
+  const P=pUSD*tc,r=rate/100/12,n=yrs*12;
+  if(!P||!n||pUSD<=0)return 0;
+  return r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;
+}
+
+// ── CALCULATION ──
+function calc(){
+  const precio=num('f-precio');
+  if(!precio)return null;
+  const tc=num('f-tc')||40.5;
+  const cat=precio*tc*0.50;
+  const itp_c=cat*0.02/tc,esc_c=precio*0.042,com_c=S.inmo_c?precio*0.0366:0;
+  const cred=S.con_cred?num('f-credito'):0;
+  const tasac=cred>0?350:0,otorg=cred>0?cred*0.015:0;
+  const gc=itp_c+esc_c+com_c+550+tasac+otorg;
+  const cap=precio-cred+gc;
+
+  if(S.mode==='alquiler'){
+    const renta=num('f-renta'),ra=renta*12;
+    const pct=precio>0?(ra/(precio*tc))*100:0;
+    const ca=cat*0.00675,adm=S.inmo_g?renta*0.09:0,vac=renta;
+    const rn=ra-ca-(adm*12);
+    const irpf_a=rn>274560?rn*0.12:0;
+    const cuota=cred>0?mort(cred,num('f-tasa')||4,num('f-plazo')||25,tc):0;
+    const fn=renta-vac/12-adm-irpf_a/12-ca/12-cuota,fn_u=fn/tc;
+    const rna=ra-vac-(adm*12)-ca-irpf_a;
+    const pct_n=precio>0?(rna/(precio*tc))*100:0;
+    const ret_cap=cap>0?((fn_u*12)/cap)*100:0;
+    const V=pct>=10?'COMPRAR':pct>=8?'NEGOCIAR':'DESCARTAR';
+    return{
+      V,
+      resumen:pct>=10?`Rent. bruta ${fpct(pct)}, neta ${fpct(pct_n)} — supera el umbral del 10%.`:
+              pct>=8?`Rent. bruta ${fpct(pct)}, neta ${fpct(pct_n)} — bajo el objetivo de 10%, negociá el precio.`:
+              `Rent. bruta ${fpct(pct)}, neta ${fpct(pct_n)} — insuficiente para este perfil.`,
+      metricas:[
+        {l:'Rent. bruta anual',v:fpct(pct),ok:pct>=10},
+        {l:'Rent. neta anual',v:fpct(pct_n),ok:pct_n>=6},
+        {l:'Flujo neto/mes',v:(fn_u>=0?'+':'')+fusd(fn_u),ok:fn_u>0},
+        cred>0?{l:'Retorno s/ capital',v:(ret_cap>=0?'+':'')+fpct(ret_cap),ok:ret_cap>0}:{l:'Capital propio',v:fusd(cap)}
+      ],
+      costos:[
+        {c:'ITP comprador (~2% catastral est.)',v:fusd(itp_c)},
+        {c:'Escribano comprador (~4.2%)',v:fusd(esc_c)},
+        ...(S.inmo_c?[{c:'Comisión inmo. compra (3.66%)',v:fusd(com_c)}]:[]),
+        {c:'Registros y timbres',v:fusd(550)},
+        ...(tasac>0?[{c:'Tasación bancaria',v:fusd(tasac)}]:[]),
+        ...(otorg>0?[{c:'Otorgamiento crédito (1.5%)',v:fusd(otorg)}]:[]),
+        {c:'Total gastos compra',v:fusd(gc),t:1},{c:'Capital propio invertido',v:fusd(cap),t:1}
+      ],
+      flujo:[
+        {c:'Renta bruta mensual',v:fuyu(renta)},
+        {c:'Vacancia (≈1 mes/año)',v:'-'+fuyu(vac/12)},
+        ...(adm>0?[{c:'Comisión admin. inmo. (9%)',v:'-'+fuyu(adm)}]:[]),
+        {c:'Contribución inmobiliaria',v:'-'+fuyu(ca/12)},
+        {c:irpf_a>0?'IRPF (12% renta neta)':'IRPF',v:irpf_a>0?'-'+fuyu(irpf_a/12):'Exonerado (<40 BPC/año)'},
+        ...(cuota>0?[{c:'Cuota hipotecaria',v:'-'+fuyu(cuota)}]:[]),
+        {c:'FLUJO NETO MENSUAL',v:(fn>=0?'+':'')+fuyu(fn)+' ≈ '+(fn_u>=0?'+':'')+fusd(fn_u),t:1}
+      ],
+      nota:`ℹ Rent. neta = bruta menos vacancia (1 mes/año), ${S.inmo_g?'comisión admin. (9%), ':''}contribución inmobiliaria${irpf_a>0?' e IRPF':' (IRPF exonerado)'}. No incluye cuota hipotecaria.`,
+      flujo_title:'Flujo mensual'
+    };
+  }else{
+    const rec=num('f-reciclaje'),pv=num('f-pventa'),pm=num('f-pmeses')||6;
+    const inv=precio+rec+gc;
+    const itp_v=pv*0.5*0.02,esc_v=pv*0.013,com_v=S.inmo_v?pv*0.0366:0,irpf_v=pv*0.018;
+    const cv=itp_v+esc_v+com_v+irpf_v,gn=pv-inv-cv;
+    const roi=inv>0?(gn/inv)*100:0,roi_a=inv>0&&pm>0?((Math.pow(1+gn/inv,12/pm)-1)*100):0;
+    const V=roi>=20?'COMPRAR':roi>=12?'NEGOCIAR':'DESCARTAR';
+    return{
+      V,
+      resumen:roi>=20?`ROI ${fpct(roi)} (${fpct(roi_a)} anualizado en ${pm} meses) — operación sólida.`:
+              roi>=12?`ROI ${fpct(roi)} — aceptable, pero negociá el precio de compra.`:
+              `ROI ${fpct(roi)} — no justifica el riesgo y el capital inmovilizado.`,
+      metricas:[
+        {l:'ROI total',v:fpct(roi),ok:roi>=20},
+        {l:'ROI anualizado',v:fpct(roi_a),ok:roi_a>=30},
+        {l:'Ganancia neta',v:fusd(gn),ok:gn>0},
+        {l:'Inversión total',v:fusd(inv)}
+      ],
+      costos:[
+        {c:'ITP comprador',v:fusd(itp_c)},
+        {c:'Escribano comprador (~4.2%)',v:fusd(esc_c)},
+        ...(S.inmo_c?[{c:'Comisión inmo. compra (3.66%)',v:fusd(com_c)}]:[]),
+        {c:'Registros y timbres',v:fusd(550)},
+        {c:'Costo de reciclaje',v:fusd(rec)},
+        {c:'TOTAL inversión',v:fusd(inv),t:1}
+      ],
+      flujo:[
+        {c:'Precio de venta objetivo',v:fusd(pv)},
+        {c:'ITP vendedor',v:'-'+fusd(itp_v)},
+        {c:'Escribano vendedor (~1.3%)',v:'-'+fusd(esc_v)},
+        ...(S.inmo_v?[{c:'Comisión inmo. venta (3.66%)',v:'-'+fusd(com_v)}]:[]),
+        {c:'IRPF método ficto (1.8%)',v:'-'+fusd(irpf_v)},
+        {c:'GANANCIA NETA',v:fusd(gn),t:1}
+      ],
+      nota:null,
+      flujo_title:'Resultado de la venta'
+    };
+  }
+}
+
+// ── RENDER ──
+function tbl(title,rows){
+  return`<div class="tbl-card"><div class="tbl-head">${title}</div>${
+    rows.map(r=>`<div class="tbl-row${r.t?' tot':''}"><span class="lbl">${r.c}</span><span class="val">${r.v}</span></div>`).join('')
+  }</div>`;
+}
+
+function update(){
+  const res=calc();
+  const precio=num('f-precio');
+  $('results').classList.toggle('hidden',!res);
+  $('r-hint').classList.toggle('hidden',!precio||!!res);
+  if(!res)return;
+
+  const vc=res.V.toLowerCase();
+  const icons={COMPRAR:'✅',NEGOCIAR:'⚡',DESCARTAR:'❌'};
+  $('r-verdict').className=`verdict-banner ${vc}`;
+  $('r-icon').textContent=icons[res.V];
+  $('r-label').textContent=res.V;
+  $('r-text').textContent=res.resumen;
+
+  $('r-metrics').innerHTML=res.metricas.map(m=>`
+    <div class="metric">
+      <div class="metric-lbl">${m.l}</div>
+      <div class="metric-val">${m.v}${m.ok!==undefined?`<span class="pill ${m.ok?'ok':'bad'}">${m.ok?'✓':'✕'}</span>`:''}</div>
+    </div>`).join('');
+
+  const notaEl=$('r-nota');
+  if(res.nota){notaEl.textContent=res.nota;notaEl.classList.remove('hidden')}
+  else notaEl.classList.add('hidden');
+
+  $('r-tables').innerHTML=tbl('Costos de adquisición',res.costos)+tbl(res.flujo_title,res.flujo);
+}
+
+// ── MODE ──
+function setMode(m){
+  S.mode=m;
+  $('mode-alquiler').classList.toggle('active',m==='alquiler');
+  $('mode-reciclaje').classList.toggle('active',m==='reciclaje');
+  $('s-alquiler').classList.toggle('hidden',m!=='alquiler');
+  $('s-reciclaje').classList.toggle('hidden',m!=='reciclaje');
+  update();
+}
+
+// ── TOGGLES ──
+document.querySelectorAll('.tgl').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const key=btn.dataset.key,val=parseInt(btn.dataset.val);
+    S[key]=val;
+    // refresh sibling buttons
+    document.querySelectorAll(`.tgl[data-key="${key}"]`).forEach(b=>{
+      const bVal=parseInt(b.dataset.val);
+      b.classList.remove('on');
+      if(bVal===val){
+        b.classList.add('on');
+      }
+    });
+    if(key==='con_cred') $('s-credito').classList.toggle('hidden',!val);
+    update();
+  });
+});
+
+// ── STORAGE ──
+function load(){try{return JSON.parse(localStorage.getItem('props_mvdeo')||'[]')}catch{return[]}}
+function save(d){localStorage.setItem('props_mvdeo',JSON.stringify(d))}
+
+// ── SAVE ──
+function guardar(){
+  const res=calc();if(!res)return;
+  const nombre=$('f-nombre').value.trim()||(S.mode==='alquiler'?`Alquiler USD ${num('f-precio').toLocaleString()}`:(`Reciclaje USD ${num('f-precio').toLocaleString()} → ${num('f-pventa').toLocaleString()}`));
+  const entry={id:Date.now(),nombre:nombre.slice(0,60),link:$('f-link').value.trim(),mode:S.mode,results:res,savedAt:new Date().toISOString()};
+  const d=load();d.unshift(entry);save(d);
+  const ok=$('saved-ok');ok.style.display='flex';setTimeout(()=>ok.style.display='none',2500);
+  updateBadge();renderPort();
+}
+
+// ── PORTFOLIO ──
+function updateBadge(){
+  const n=load().length;
+  $('port-count').textContent=n;
+  $('port-count').style.display=n?'inline-flex':'none';
+}
+
+function renderPort(){
+  const d=load();
+  $('s-total').textContent=d.length;
+  $('s-c').textContent=d.filter(e=>e.results?.V==='COMPRAR').length;
+  $('s-n').textContent=d.filter(e=>e.results?.V==='NEGOCIAR').length;
+  $('s-d').textContent=d.filter(e=>e.results?.V==='DESCARTAR').length;
+  $('empty').classList.toggle('hidden',d.length>0);
+  $('port-list').innerHTML=d.map(e=>entryHTML(e)).join('');
+}
+
+function entryHTML(e){
+  const res=e.results,v=res?.V||'?',vc=v.toLowerCase();
+  const fecha=new Date(e.savedAt).toLocaleDateString('es-UY',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const exp=S.expanded===e.id,del=S.delConfirm===e.id;
+
+  if(del)return`<div class="entry"><div class="del-confirm"><span class="del-txt">¿Eliminar "${e.nombre}"?</span><div class="del-btns"><button class="btn-danger" onclick="doDelete(${e.id})">Eliminar</button><button class="btn-cancel" onclick="S.delConfirm=null;renderPort()">Cancelar</button></div></div></div>`;
+
+  const linkHtml=e.link?`<span>·</span><a href="${e.link}" target="_blank" rel="noopener">🔗 Ver publicación</a>`:'';
+  const strip=res?.metricas?.slice(0,4).map(m=>`<div class="strip-item"><div class="strip-lbl">${m.l}</div><div class="strip-val">${m.v}</div></div>`).join('')||'';
+  const bodyHtml=exp?`<div class="entry-body">${e.link?`<div class="body-link"><a href="${e.link}" target="_blank" rel="noopener">🔗 Ver publicación original</a></div>`:''}<div class="r-nota-inner" style="margin-bottom:10px">${res.nota?`<div class="nota" style="margin-bottom:12px">${res.nota}</div>`:''}</div>${tbl('Costos de adquisición',res.costos)}${tbl(e.mode==='alquiler'?'Flujo mensual':'Resultado de la venta',res.flujo)}</div>`:'';
+
+  return`<div class="entry">
+    <div class="entry-head" onclick="toggleEntry(${e.id})">
+      <span class="vbadge ${vc}">${v}</span>
+      <div class="entry-info">
+        <div class="entry-name">${e.nombre}</div>
+        <div class="entry-meta"><span>${e.mode==='alquiler'?'Alquiler':'Reciclaje'}</span><span>·</span><span>${fecha}</span>${linkHtml}</div>
+      </div>
+      <div class="entry-actions">
+        <button class="btn-del" onclick="event.stopPropagation();S.delConfirm=${e.id};renderPort()" title="Eliminar">🗑</button>
+        <span class="chevron ${exp?'open':''}">▼</span>
+      </div>
+    </div>
+    ${!exp?`<div class="strip">${strip}</div>`:''}
+    ${bodyHtml}
+  </div>`;
+}
+
+function toggleEntry(id){S.expanded=S.expanded===id?null:id;renderPort()}
+function doDelete(id){
+  const d=load().filter(e=>e.id!==id);save(d);
+  if(S.expanded===id)S.expanded=null;
+  S.delConfirm=null;updateBadge();renderPort();
+}
+
+// ── TABS ──
+function showTab(t){
+  $('tc-nueva').classList.toggle('active',t==='nueva');
+  $('tc-port').classList.toggle('active',t==='port');
+  $('tn-nueva').classList.toggle('active',t==='nueva');
+  $('tn-port').classList.toggle('active',t==='port');
+  if(t==='port')renderPort();
+}
+
+// ── INIT ──
+updateBadge();
+</script>
+</body>
+</html>
